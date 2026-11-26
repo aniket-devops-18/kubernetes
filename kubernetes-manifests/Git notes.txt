@@ -1,0 +1,44 @@
+Git notes
+
+we have 3 stages for the git 1.working dir 2.staging area 3.local repo
+
+the commands we learned today are 
+
+git init-- to init the git repo adds the .git file 
+git add-- adds the files from working dir to the stagging dir 
+git status-- gives us the status of the files which are changed or suppose to commit 
+git log -- shows the commit sha keys/ids 
+git commit -m -- to commit the files in local repo and -m for the message we use for the commit 
+
+git add has options like git add one file, git add --all, git add .
+git dont track the empty folders so we need to add the .gitkeep file so git can track those folders
+
+#git diff commands to see the difference 
+
+git diff -- to see diff between the working and stagged area
+git diff --staged to see the difference between stagged and local repo
+git diff HEAD -- to see the difference between the working dir and local repo 
+
+git diff commitid1 commitid2
+
+#working with team
+
+to work with the team we need a distributed verion control system 
+
+so we need to clone push pull the repos 
+
+create a repo on the GitHub 
+then clone it using the url 
+and push the changes 
+
+git clone https://github.com/aniket-devops-18/kubernetes.git
+add changes, do commits 
+and 
+git push
+
+create the repo in local repo/system
+then create the empty repo in the GitHub 
+and the push the existing repo in that GitHub repo
+
+git remote add origin https://github.com/aniket-devops-18/linux-.git
+git push -u origin master
