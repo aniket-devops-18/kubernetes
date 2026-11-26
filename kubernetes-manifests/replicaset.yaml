@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: order-api-rs
+  labels:
+    app: order-app
+  namespace: order-platform
+spec:
+  selector:
+    matchLabels:
+      app: order-app
+  replicas: 3
+  template:
+    spec:
+      initContainers:
+        - name: init-config
+          image: busybox:1.36
+          command:
+            - sh
+            - c
+          args:
+            - |
+              echo "Validating order-api configuration..."
+              echo "Configuration validation successful"
+      restartPolicy: Always
+      containers:
+        - name: order-api
+          image: python:3.12-alpine
+          ports:
+            - name: http
+              containerPort: 8080
+          command:
+            - sh
+            - c
+            - |
+              cat > /tmp/server.py <<'PY'
+              from http.server import BaseHTTPRequestHandler, HTTPServer
+              import time
+              import threading
+
+              LOG_FILE = "/var/log/order-api/app.log"
+
+              def write_log(message):
+                  with open(LOG_FILE, "a") as f:
+                      f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} - {message}\n")
+                      f.flush()
+
+              class Handler(BaseHTTPRequestHandler):
+
+                  def do_GET(self):
+                      write_log(f"Request received: {self.path}")
+
+                      if self.path == "/startup":
+                          self.send_response(200)
+
+                      elif self.path == "/ready":
+                          self.send_response(200)
+
+                      elif self.path == "/health":
+                          self.send_response(200)
+
+                      else:
+                          self.send_response(404)
+
+                      self.end_headers()
+
+                  def log_message(self, format, *args):
+                      pass
+
+              def background_logging():
+                  while True:
+                      write_log("Order API is running")
+                      time.sleep(5)
+
+              write_log("Order API starting")
+
+              logging_thread = threading.Thread(
+                  target=background_logging,
+                  daemon=True
+              )
+              logging_thread.start()
+
+              write_log("Order API started successfully")
+
+              HTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
+              PY
+              python /tmp/server.py
+
+          startupProbe:
+            httpGet:
+              path: /startup
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 1
+            failureThreshold: 10
+            successThreshold: 1
+
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 1
+            successThreshold: 1
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+
+          volumeMounts:
+            - mountPath: /var/log/order-api
+              name: app-logs
+
+        - name: log-sidecar
+          image: busybox:1.36
+          volumeMounts:
+            - mountPath: /var/log/order-api
+              name: app-logs
+          command:
+            - sh
+            - c
+          args:
+            - |
+              while true;
+                
+                tail -f /var/log/order-api/app.log
+      volumes:
+        - name: app-logs
+          emptyDir: {}

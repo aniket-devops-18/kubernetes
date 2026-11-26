@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: DaemonSet
+  labels:
+    app: background-logging
+spec:
+  selector:
+    matchLabels:
+      app: background-logging
+  template:
+    metadata:
+      name: d-set
+      labels:
+        app: background-logging
+    spec:
+      containers:
+        - name: d-set
+          image: nginx
+          ports:
+            - containerPort: 8080

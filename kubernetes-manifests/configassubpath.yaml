@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: configmap-subpath-pod
+  namespace: storage-lab
+
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+
+      volumeMounts:
+        - name: config
+          mountPath: /etc/app/APP_ENV
+          subPath: APP_ENV
+
+  volumes:
+    - name: config
+      configMap:
+        name: app-config
