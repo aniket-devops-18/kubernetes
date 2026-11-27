@@ -115,6 +115,8 @@ git annotate
 
 git show commit id
 
+git checkout HEAD/commit id 
+
 
 
 
