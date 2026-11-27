@@ -97,7 +97,9 @@ check the conf file in .git for info
 
 then make a empty repo in the git hub 
 
-then git add -u origin master 
+then git remote add -u origin master <url>
+
+git push -u origin master/main
 
 -u is for setting the upstream nothing but choosing the branch
 
@@ -117,13 +119,126 @@ git show commit id
 
 git checkout HEAD/commit id 
 
+######################################################################################3
+
+working with the branch
+
+branches allows us to create our own isolated working space,
+
+so we can fix bugs, work on the function while the stable code is there,
+
+also can change lines safely and if conflicts happen we can merge them by discussing 
+
+git branch -- shows the branches * gives the current branch we are in 
+
+git branch test<branch name> to change the branch 
+
+git switch -  to come back to branch we switched from initially 
+
+git merge <branch name> to merge the branch in main/master branch 
+
+git push origin test
+
+git branch -d <name>
+
+git branch -D <name> deleting branch forefully
+
+git push origin --delete <branch name>
 
 
+#######################################################################################
 
+Forking with repos 
 
+forking the repo in own account
 
+then cloning it 
 
+pushing the changes 
 
+and then creating a pull request for merging in main repo
+
+##########################################################################################
+
+collaborator
+
+after setting the collaborator we dont need to add the pull request 
+
+for being collaborator you need a repo to be cloned first 
+
+from menu-access-
+
+###########################################################################################
+
+Protected branches
+
+we can create a protected branches in git,
+
+which will help us with the protecting the imp code like production or master branch,
+
+so we can add required number of approvals and other things
+
+##########################################################################################
+
+Tagging a commit
+
+we can tag the commits and so we can identify the version/stable versions
+
+also its kind of snapshot in time / its a tagging for the that code at that time
+
+tag is like a branch that dosent change,
+
+git tag
+
+git tag v1.0
+
+when tag , the latest commit gets tagged
+
+git push origin v1.0
+
+if we want to rollback we can make that commit head by git checkout/HEAD id 
+
+############################################################################################
+
+Reverting Changes 
+
+we can revert the changes from working dir, stagging area and local repo,
+
+git restore -- for reverting the changes from the working dir 
+
+git restore --stagged  ---for reverting the changes from the stagged area 
+git restore 
+
+git reset HEAD~  -- for reverting the changes from the local repo
+git restore
+
+###############################################################################################
+
+gitignore file 
+
+create a .gitigore file and then add the files that we want and git will ignore those files,
+
+those files will be not tracked.
+
+################################################################################################
+
+using the git rebase we can convert our commits into one single commit,
+
+we have options such as pick and squash 
+
+we can which commit we want and which commit to merge in the git rebase process
+
+git rebase -i HEAD~4
+
+################################################################################################
+
+git fetch and merge 
+
+when we do the git pull it gives all changes from the remote repo
+
+but we do get fetch changes are pulled in our remote repo and then in working dir using git merge 
+
+################################################################################################
 
 
 
