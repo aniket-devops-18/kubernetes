@@ -1,5 +1,7 @@
 Git notes
 
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 we have 3 stages for the git 1.working dir 2.staging area 3.local repo
 
 the commands we learned today are 
@@ -13,6 +15,8 @@ git commit -m -- to commit the files in local repo and -m for the message we use
 git add has options like git add one file, git add --all, git add .
 git dont track the empty folders so we need to add the .gitkeep file so git can track those folders
 
+#############################################################################
+
 #git diff commands to see the difference 
 
 git diff -- to see diff between the working and stagged area
@@ -20,6 +24,8 @@ git diff --staged to see the difference between stagged and local repo
 git diff HEAD -- to see the difference between the working dir and local repo 
 
 git diff commitid1 commitid2
+
+##########################################################################
 
 #working with team
 
@@ -42,3 +48,83 @@ and the push the existing repo in that GitHub repo
 
 git remote add origin https://github.com/aniket-devops-18/linux-.git
 git push -u origin master
+
+##############################################################################
+
+
+Working with other developer code
+
+while working with other developer code we need to 
+git clone url --- if we dont have have the repo in the local directory 
+git pull ----- if we have the remote repo in the local repo, but want to fetch the latest updates 
+
+###############################################################################
+
+Unable to push the Changes on remote dir 
+
+if developers are working on the same repos ( which is not generally recommended we have branches for that )
+
+we need to use git clone and git pull for cloning and updating the code
+
+###############################################################################
+
+connecting to GitHub using the SSH 
+
+first we need to ssh -keygen 
+cd /root/.ssh/public key and private key 
+
+chmod 400 ~/.ssh/your-private-key.pem
+
+eval "$(ssh-agent -s)"
+
+ssh-add ~/.ssh/your-private-key.pem
+
+ssh-add -l
+
+copy the public ssh key to the git hub 
+
+and connect without password 
+
+#################################################################################
+
+mapping local repo to the remote repo 
+
+we need to init git in local repo 
+
+git init 
+
+check the conf file in .git for info 
+
+then make a empty repo in the git hub 
+
+then git add -u origin master 
+
+-u is for setting the upstream nothing but choosing the branch
+
+################################################################################
+
+working with the commits 
+
+git log 
+
+git diff commitid1 commitid2
+
+git diff HEAD HEAD~1
+
+git annotate 
+
+git show commit id
+
+
+
+
+
+
+
+
+
+
+
+
+
+
